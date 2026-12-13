@@ -1,10 +1,19 @@
 import Link from "next/link";
 import { cerrarSesionAccion } from "@/modules/auth/acciones";
 import { requerirUsuario } from "@/modules/auth/guardias";
-import { puede } from "@/modules/auth/permisos";
+import { puede, type Permiso } from "@/modules/auth/permisos";
+
+const enlaces: readonly { href: string; texto: string; permiso: Permiso }[] = [
+  { href: "/admin/pos", texto: "POS", permiso: "pos.operar" },
+  { href: "/admin/productos", texto: "Productos", permiso: "catalogo.administrar" },
+  { href: "/admin/categorias", texto: "Categorías", permiso: "catalogo.administrar" },
+  { href: "/admin/usuarios", texto: "Usuarios", permiso: "usuarios.administrar" },
+  { href: "/admin/configuracion", texto: "Configuración", permiso: "configuracion.administrar" },
+];
 
 export async function GuardiaSesion({ children }: { children: React.ReactNode }) {
   const usuario = await requerirUsuario();
+  const visibles = enlaces.filter((e) => puede(usuario.rol, e.permiso));
 
   return (
     <div className="min-h-screen bg-beige/20">
@@ -14,21 +23,11 @@ export async function GuardiaSesion({ children }: { children: React.ReactNode })
             <Link href="/admin" className="text-amarillo">
               La Rosinelda
             </Link>
-            {puede(usuario.rol, "pos.operar") && (
-              <Link href="/admin/pos" className="hover:text-amarillo">
-                POS
+            {visibles.map((e) => (
+              <Link key={e.href} href={e.href} className="hover:text-amarillo">
+                {e.texto}
               </Link>
-            )}
-            {puede(usuario.rol, "usuarios.administrar") && (
-              <Link href="/admin/usuarios" className="hover:text-amarillo">
-                Usuarios
-              </Link>
-            )}
-            {puede(usuario.rol, "configuracion.administrar") && (
-              <Link href="/admin/configuracion" className="hover:text-amarillo">
-                Configuración
-              </Link>
-            )}
+            ))}
           </nav>
           <div className="flex items-center gap-4 text-sm">
             <span>

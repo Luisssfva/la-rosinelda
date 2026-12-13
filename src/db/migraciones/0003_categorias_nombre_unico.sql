@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX ux_categorias_nombre_nocase ON categorias(lower(nombre));
