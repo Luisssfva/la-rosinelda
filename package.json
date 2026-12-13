@@ -2,12 +2,14 @@
   "name": "la-rosinelda",
   "version": "0.1.0",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
+"scripts": {
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "lint": "eslint",
+  "db:migrar": "node --env-file=.env.local scripts/migrar.mjs",
+  "db:crear-usuario": "node --env-file=.env.local scripts/crear-usuario.mjs"
+},
   "dependencies": {
     "@libsql/client": "^0.18.0",
     "next": "16.5.1",
