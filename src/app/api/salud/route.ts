@@ -7,4 +7,4 @@ export async function GET() {
   } catch {
     return Response.json({ db: "error" }, { status: 500 });
   }
-}
+} 
