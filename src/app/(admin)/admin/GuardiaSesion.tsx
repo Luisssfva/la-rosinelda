@@ -10,7 +10,7 @@ export async function GuardiaSesion({ children }: { children: React.ReactNode })
     <div className="min-h-screen bg-beige/20">
       <header className="bg-marron text-beige">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <nav className="flex gap-5 text-sm font-semibold">
+          <nav className="flex flex-wrap gap-5 text-sm font-semibold">
             <Link href="/admin" className="text-amarillo">
               La Rosinelda
             </Link>
@@ -22,6 +22,11 @@ export async function GuardiaSesion({ children }: { children: React.ReactNode })
             {puede(usuario.rol, "usuarios.administrar") && (
               <Link href="/admin/usuarios" className="hover:text-amarillo">
                 Usuarios
+              </Link>
+            )}
+            {puede(usuario.rol, "configuracion.administrar") && (
+              <Link href="/admin/configuracion" className="hover:text-amarillo">
+                Configuración
               </Link>
             )}
           </nav>
